@@ -1,0 +1,48 @@
+# Environment & Secrets
+.env
+*.env.local
+.env.*.local
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.venv/
+venv/
+.pytest_cache/
+*.egg-info/
+
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.vercel/
+npm-debug.log*
+
+# Runtime Data & Checkpoints
+data/parquet/*
+!data/parquet/.gitkeep
+data/checkpoints/*
+!data/checkpoints/.gitkeep
+*.db
+*.sqlite
+*.sqlite3
+*.log
+
+# LaTeX intermediates
+*.aux
+*.bbl
+*.blg
+*.out
+*.toc
+*.lof
+*.lot
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

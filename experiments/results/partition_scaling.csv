@@ -1,0 +1,4 @@
+partitions,total_events,wall_time_ms,max_partition_ms,throughput_eps,speedup_vs_1p
+1,24000,44.13,42.97,543847.7,1.0
+2,24000,49.19,40.21,487904.0,0.9
+4,24000,55.08,25.63,435729.8,0.8

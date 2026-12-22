@@ -1,0 +1,10 @@
+FROM bitnami/spark:3.5.3
+
+USER root
+WORKDIR /app
+COPY streaming/requirements.txt ./requirements.txt
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY streaming ./streaming
+ENV PYTHONPATH=/app
+CMD ["spark-submit", "--packages", "org.apache.spark:spark-sql-kafka-0-10_2.12:3.5.3,org.postgresql:postgresql:42.7.4", "streaming/spark_consumer.py"]

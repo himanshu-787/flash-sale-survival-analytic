@@ -1,0 +1,9 @@
+FROM python:3.11-slim
+
+WORKDIR /app
+COPY event-generator/requirements.txt ./requirements.txt
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY event-generator ./event-generator
+ENV PYTHONPATH=/app
+CMD ["python", "-m", "event-generator.producer", "--mode", "kafka", "--scenario", "heavy_flash_sale", "--duration", "300"]

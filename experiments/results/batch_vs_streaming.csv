@@ -1,0 +1,5 @@
+dataset_events,batch_total_ms,batch_time_to_first_insight_ms,batch_throughput_eps,stream_total_ms,stream_time_to_first_insight_ms,stream_throughput_eps
+1000,19.82,19.82,50454.1,3.24,1.66,308642.0
+5000,8.62,8.62,580046.4,14.16,1.15,353107.3
+15000,28.15,28.15,532859.7,28.6,1.21,524475.5
+30000,58.17,58.17,515729.8,60.93,1.22,492368.3

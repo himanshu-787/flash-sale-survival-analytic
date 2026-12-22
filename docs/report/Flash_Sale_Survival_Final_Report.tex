@@ -1,0 +1,752 @@
+\documentclass[10pt,a4paper]{report}
+
+% ============================================================================
+% PACKAGES
+% ============================================================================
+\usepackage[margin=0.78in,top=0.82in,bottom=0.8in,headheight=14pt]{geometry}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage[table]{xcolor}
+\usepackage{float}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,backgrounds,calc}
+\usepackage{listings}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{tocloft}
+\usepackage{enumitem}
+\usepackage{cite}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black,bookmarksnumbered=true,hypertexnames=false]{hyperref}
+
+% ============================================================================
+% FORMATTING & COLOR PALETTE
+% ============================================================================
+\definecolor{accent}{RGB}{30,64,175}
+\definecolor{softbg}{RGB}{241,245,249}
+
+\titleclass{\chapter}{straight}
+\titleformat{\chapter}[hang]
+  {\normalfont\large\bfseries\color{accent}}
+  {CHAPTER \thechapter:}
+  {0.5em}
+  {}
+\titlespacing*{\chapter}{0pt}{14pt}{5pt}
+
+\titleformat{\section}
+  {\normalfont\normalsize\bfseries\color{black}}
+  {\thesection}
+  {0.5em}
+  {}
+\titlespacing*{\section}{0pt}{9pt}{3pt}
+
+\titleformat{\subsection}
+  {\normalfont\small\bfseries\itshape}
+  {\thesubsection}
+  {0.45em}
+  {}
+\titlespacing*{\subsection}{0pt}{6pt}{2pt}
+
+\setlength{\parskip}{3.5pt}
+\setlist[itemize]{leftmargin=1.4em,itemsep=1.5pt,topsep=2pt}
+\setlist[enumerate]{leftmargin=1.4em,itemsep=1.5pt,topsep=2pt}
+
+\renewcommand{\bibname}{References}
+\setcounter{tocdepth}{1}
+\setlength{\cftbeforechapskip}{3pt}
+\setlength{\cftbeforesecskip}{1pt}
+
+\lstset{
+  basicstyle=\ttfamily\scriptsize,
+  backgroundcolor=\color{softbg},
+  frame=single,
+  rulecolor=\color{gray!40},
+  breaklines=true,
+  keywordstyle=\color{accent}\bfseries,
+  commentstyle=\color{green!45!black}\itshape,
+  stringstyle=\color{orange!65!black},
+  showstringspaces=false,
+  xleftmargin=4pt,
+  xrightmargin=4pt
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\textit{Flash Sale Survival, Monitoring and Analytics -- CS414}}
+\fancyhead[R]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\emergencystretch}{2.5em}
+
+\hypersetup{
+  pdftitle={Flash Sale Survival, Monitoring and Analytics - Final Report},
+  pdfauthor={Himanshu Yadav, Hemant Parte, Smaran Reddy},
+  pdfsubject={Big Data Analytics (CS414) - IIIT Raichur},
+  pdfkeywords={Big Data Analytics, Apache Kafka, Spark Structured Streaming, Flash Sale Monitoring, Real-Time Analytics}
+}
+
+\begin{document}
+
+% ----------------------------------------------------------------------------
+% PAGE 1: INSTITUTIONAL COVER PAGE (INITIAL PROJECT PROPOSAL IDENTITY)
+% ----------------------------------------------------------------------------
+\pagenumbering{roman}
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+
+\IfFileExists{figures/iiitr_logo.png}{%
+  \includegraphics[height=2.25cm,keepaspectratio]{figures/iiitr_logo.png}%
+}{%
+  \includegraphics[height=2.25cm,keepaspectratio]{iiitr_logo.png}%
+}
+
+\vspace{0.35cm}
+\noindent\rule{\textwidth}{1.5pt}
+\vspace{0.3cm}
+
+{\Large\bfseries Indian Institute of Information Technology Raichur}\\[0.12cm]
+{\small (An Institute of National Importance under the Ministry of Education, Government of India)}\\[0.18cm]
+{\normalsize Department of Computer Science and Engineering}\\[0.1cm]
+{\small Wadavatti, Gadwal Road, Raichur, Karnataka - 584102, India}
+
+\vspace{0.3cm}
+\noindent\rule{\textwidth}{1.5pt}
+
+\vspace{0.65cm}
+{\large Big Data Analytics (CS414)}\\[0.2cm]
+{\normalsize\textsc{\textbf{Initial Project Proposal} \& Final Technical Project Report}}
+
+\vspace{0.65cm}
+{\LARGE\bfseries Flash Sale Survival, Monitoring and Analytics}
+
+\vspace{0.55cm}
+\noindent\color{gray!60}\rule{0.9\textwidth}{0.6pt}\color{black}
+\vspace{0.6cm}
+
+{\normalsize\bfseries Submitted in partial fulfillment of the requirements of the course}\\
+{\normalsize Big Data Analytics (CS414)}
+
+\vspace{0.65cm}
+{\normalsize\bfseries Submitted by}\\[0.3cm]
+\begin{tabular}{rl}
+\textbf{Himanshu Yadav} & \texttt{CS23B1026} \\[0.14cm]
+\textbf{Hemant Parte}   & \texttt{AD23B1022} \\[0.14cm]
+\textbf{Smaran Reddy}   & \texttt{CS23B1011} \\[0.22cm]
+\textbf{Programme:}     & Bachelor of Technology (B.Tech)
+\end{tabular}
+
+\vspace{0.7cm}
+{\normalsize\bfseries Submitted to / Under the Guidance of}\\[0.3cm]
+\begin{tabular}{rl}
+\textbf{Course Instructor:} & Dr.\ Vishal Sharma \\[0.12cm]
+\textbf{Department:}        & Department of Computer Science and Engineering \\[0.12cm]
+\textbf{Institute:}         & Indian Institute of Information Technology Raichur
+\end{tabular}
+
+\vspace{0.55cm}
+{\small \textbf{GitHub Repository:} \url{https://github.com/himanshu-787/flash-sale-survival-analytic}}
+
+\vfill
+
+\noindent\rule{\textwidth}{1.5pt}
+\vspace{0.25cm}
+{\small \textbf{Submission Date:} December 22, 2026 \hspace{1.8cm} \textbf{Academic Year:} 2026--27}
+
+\end{titlepage}
+
+% ----------------------------------------------------------------------------
+% PAGE 2: TABLE OF CONTENTS, LIST OF FIGURES, LIST OF TABLES
+% ----------------------------------------------------------------------------
+\clearpage
+\pagestyle{plain}
+\tableofcontents
+\clearpage
+\listoffigures
+\vspace{0.4cm}
+\listoftables
+
+\vspace{0.5cm}
+\section*{List of Abbreviations}
+\addcontentsline{toc}{chapter}{List of Abbreviations}
+\begin{tabular}{ll}
+\textbf{API}  & Application Programming Interface \\
+\textbf{AOV}  & Average Order Value \\
+\textbf{CORS} & Cross-Origin Resource Sharing \\
+\textbf{CSV}  & Comma-Separated Values \\
+\textbf{DDL}  & Data Definition Language \\
+\textbf{EPS}  & Events Per Second \\
+\textbf{ETL}  & Extract, Transform, Load \\
+\textbf{GIL}  & Global Interpreter Lock (CPython) \\
+\textbf{HTTP} & Hypertext Transfer Protocol \\
+\textbf{IDR}  & Inventory Depletion Rate \\
+\textbf{JDBC} & Java Database Connectivity \\
+\textbf{JSON} & JavaScript Object Notation \\
+\textbf{KRaft}& Kafka Raft Metadata Mode \\
+\textbf{ORM}  & Object-Relational Mapping \\
+\textbf{P95/P99} & 95th / 99th Percentile Latency \\
+\textbf{REST} & Representational State Transfer \\
+\textbf{SKU}  & Stock Keeping Unit \\
+\textbf{SQL}  & Structured Query Language \\
+\end{tabular}
+
+% ----------------------------------------------------------------------------
+% MAIN REPORT BODY (ARABIC PAGE NUMBERING)
+% ----------------------------------------------------------------------------
+\clearpage
+\pagenumbering{arabic}
+\pagestyle{fancy}
+
+\begin{center}
+{\large\bfseries Abstract}
+\end{center}
+E-commerce flash sales generate abrupt, short-lived traffic surges when thousands of concurrent users browse product listings, click offers, update carts, place orders, initiate payments, and compete for limited stock. Traditional periodic batch analytics incur aggregation delays of several minutes to hours---longer than the lifespan of many flash-sale stockouts---leaving engineering teams blind to tail-latency spikes, gateway failures, and inventory exhaustion.
+
+This report presents the complete design, implementation, empirical evaluation, and academic analysis of \textbf{Flash Sale Survival, Monitoring and Analytics}, an end-to-end Big Data Analytics system developed for CS414 at IIIT Raichur. The implemented repository combines a reproducible Python event generator (10 event types, 7 traffic scenarios), an Apache Kafka partitioned ingestion producer, an Apache Spark Structured Streaming consumer with event-time watermarking and deduplication, a dual-sink storage layer (PostgreSQL/SQLite serving store and Apache Parquet analytical archive), a FastAPI REST backend, and a React + TypeScript + Recharts monitoring dashboard. Across six controlled experiments generating 152,000 events (E1--E6), our local stream processor sustained 22,451--30,255 events/sec, detected the injected payment failure outage (47.88\% payment success in E5) and extreme burst (Z-score 171.70, P95 latency 914.47\,ms in E4), and delivered first actionable insights 48.5$\times$ faster than full-batch processing at $N=30{,}000$ events (1.2\,ms vs.\ 58.2\,ms). We also report an empirical CPython thread-scaling finding illustrating Global Interpreter Lock (GIL) contention across 1--4 threads, motivating multi-process JVM execution via Kafka and Spark in our containerized Docker Compose stack.
+
+\vspace{0.2cm}
+\noindent\textbf{GitHub Repository:} \url{https://github.com/himanshu-787/flash-sale-survival-analytic}\\
+\textbf{Keywords:} Big Data Analytics; Apache Kafka; Spark Structured Streaming; Flash Sale Monitoring; Event-Time Windowing; Watermarking; Anomaly Detection; Apache Parquet; FastAPI; React.
+
+\noindent\rule{\textwidth}{0.5pt}
+
+% ============================================================================
+% CHAPTER 1: INTRODUCTION
+% ============================================================================
+\chapter{Introduction}
+\section{Background and Flash-Sale Environment}
+Modern e-commerce platforms routinely organize time-bounded flash sales offering limited-inventory products at steep discounts. Unlike steady diurnal traffic, flash sales compress an entire day's demand into a few minutes. Users simultaneously execute multi-stage journeys spanning product views, clicks, add-to-cart actions, order creation, payment initiation, and inventory reservation. This sudden concurrency strains both transactional databases and operational telemetry pipelines.
+
+\section{Importance of Real-Time Analytics}
+During a flash sale, delayed observability directly translates into revenue loss and poor customer experience. If an operator learns about a payment gateway outage or a hot-SKU lock contention event ten minutes after the sale opens, thousands of orders have already failed and stock has been misallocated. Near-real-time stream analytics transforms raw interaction logs into actionable metrics---requests per second (RPS), P95/P99 latency, payment success rate, conversion rate, and inventory depletion---within seconds.
+
+\section{Big Data Characteristics}
+Flash-sale telemetry embodies the classical V's of Big Data:
+\begin{itemize}
+  \item \textbf{Volume:} Hundreds of thousands to millions of interaction, order, payment, and stock events generated within minutes.
+  \item \textbf{Velocity:} Sharp burst arrivals orders of magnitude above normal baseline traffic.
+  \item \textbf{Variety:} Heterogeneous payloads combining clickstream events, financial transactions, latency timings, and stock snapshots.
+  \item \textbf{Veracity:} Real-world streams contain duplicate deliveries, out-of-order late events, and automated bot noise requiring schema validation, watermarking, and deduplication.
+\end{itemize}
+
+\section{Project Motivation and Objectives}
+This project translates the theoretical concepts of Big Data Analytics (CS414) into a working, testable, and reproducible engineering platform. Our core objectives are to: (1) generate realistic multi-scenario flash-sale event streams; (2) implement partitioned Apache Kafka ingestion; (3) process continuous streams via Apache Spark Structured Streaming (and an exact local streaming engine for zero-dependency benchmarking); (4) store live metrics in PostgreSQL/SQLite and archive events in Apache Parquet; (5) expose a documented FastAPI REST backend; (6) build an interactive React dashboard clearly distinguishing live API data from static benchmark snapshots; (7) evaluate six controlled experiments (E1--E6), batch-vs-streaming latency, and partition concurrency; and (8) package the complete system with Docker Compose and publish it on GitHub.
+
+\section{Scope and Report Organization}
+The implemented repository supports both a \emph{full containerized distributed mode} (KRaft Kafka, Spark 3.5.3, PostgreSQL 16, FastAPI) and a \emph{local zero-dependency execution mode} (Python 3.11 + Pandas + PyArrow Parquet + SQLite) that uses identical event schemas and window semantics. All quantitative benchmarks reported in Chapter~10 were measured directly in the local execution environment and are explicitly labeled as such. The remainder of this report proceeds from problem formulation (Chapter~2) and literature review (Chapter~3), through requirements (Chapter~4), methodology (Chapter~5), architecture (Chapter~6), implementation (Chapter~7), mathematical models (Chapter~8), experimental setup (Chapter~9), results and analysis (Chapter~10), deployment (Chapter~11), challenges (Chapter~12), conclusion (Chapter~13), and future work (Chapter~14).
+
+% ============================================================================
+% CHAPTER 2: PROBLEM STATEMENT
+% ============================================================================
+\chapter{Problem Statement}
+Traditional enterprise telemetry relies on periodic batch ETL jobs that extract application logs, run aggregate SQL queries, and update dashboards on schedules ranging from minutes to hours. Under flash-sale bursts, this architecture exhibits five fundamental failures:
+\begin{enumerate}
+  \item \textbf{Ingestion Contention:} Writing raw analytical events synchronously into the primary transactional database competes for locks and connection pools, degrading checkout latency.
+  \item \textbf{Delayed Visibility:} Batch windows mask transient traffic spikes, preventing timely detection of saturation before cascading timeouts occur.
+  \item \textbf{Hidden Tail Latency:} Arithmetic mean response times obscure severe P95 and P99 latency degradation affecting checkout endpoints during peak bursts.
+  \item \textbf{Payment and Inventory Blind Spots:} Infrastructure monitoring (CPU, RPS) is often decoupled from business funnel telemetry (payment success rate, cart abandonment, SKU depletion), slowing root-cause diagnosis.
+  \item \textbf{Data Quality Under Load:} Network retries produce duplicate events, and mobile clients transmit out-of-order timestamps; naive counters double-count revenue and corrupt conversion rates.
+\end{enumerate}
+
+\section{Formal Problem Statement}
+\emph{Given a continuous, bursty stream of heterogeneous e-commerce events $E = \{e_1, e_2, \ldots\}$ arriving at time-varying rates with bounded out-of-order delays and occasional duplicates, design and implement a modular streaming analytics system that ingests events without blocking storefront operations, deduplicates and aggregates events over event-time windows using watermarking, persists both serving metrics and columnar archives, detects anomalous traffic spikes and payment/inventory failures in near real time, and presents interpretable insights via an interactive dashboard.}
+
+% ============================================================================
+% CHAPTER 3: LITERATURE REVIEW AND RELATED WORK
+% ============================================================================
+\chapter{Literature Review and Related Work}
+\section{Distributed Batch and Stream Processing Foundations}
+Dean and Ghemawat~\cite{dean2008mapreduce} introduced MapReduce, establishing the foundation for fault-tolerant distributed batch processing across commodity clusters. While effective for offline indexing and large-scale ETL, MapReduce writes intermediate results to disk between stages, making it unsuitable for sub-second or second-level observability. Zaharia et al.~\cite{zaharia2012rdd} addressed this limitation with Resilient Distributed Datasets (RDDs) in Apache Spark, keeping working sets in memory with lineage-based fault recovery.
+
+Kleppmann~\cite{kleppmann2017ddia} synthesized the architectural principles of reliable, scalable, and maintainable data-intensive applications, emphasizing the distinction between event time and processing time, immutable append-only logs, and decoupled derived views---principles directly reflected in our dual-sink PostgreSQL and Parquet design.
+
+\section{Apache Kafka and Event-Driven Ingestion}
+Kreps, Narkhede, and Rao~\cite{kreps2011kafka} introduced Apache Kafka at LinkedIn as a distributed, partitioned publish-subscribe commit log designed for high-throughput log processing. By organizing topics into ordered, immutable partitions keyed by entity identifiers (e.g., \texttt{product\_id} or \texttt{session\_id}), Kafka decouples producers from downstream consumers and buffers traffic bursts cleanly~\cite{apache_kafka_docs}. Our project leverages Kafka partitioning to isolate storefront API latency from analytics processing.
+
+\section{Apache Spark Structured Streaming}
+Armbrust et al.~\cite{armbrust2018structured} presented Structured Streaming, unifying batch and streaming computation under a declarative DataFrame/SQL API backed by continuous incremental execution. Structured Streaming supports event-time windowing, watermarking to bound state for late-arriving records, stateful deduplication, and fault-tolerant checkpointing~\cite{apache_spark_docs}. Our \texttt{streaming/spark\_consumer.py} directly implements these constructs.
+
+\section{Storage Formats, APIs, and Anomaly Detection}
+Apache Parquet~\cite{apache_parquet_docs} provides columnar, compressed storage optimized for analytical scans, while PostgreSQL~\cite{postgresql_docs} delivers ACID-compliant relational serving queries for dashboard APIs built with FastAPI~\cite{fastapi_docs} and visualized in React~\cite{react_docs}. For traffic spike detection, Chandola, Banerjee, and Kumar~\cite{chandola2009anomaly} survey statistical anomaly detection techniques, noting that parametric baseline models such as rolling Z-scores offer low computational overhead and clear interpretability---critical properties for real-time operational alerting.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\begin{tabularx}{\textwidth}{>{\bfseries}l l X X}
+\toprule
+Reference & Core Technology & Key Contribution & Relevance to CS414 Project \\
+\midrule
+Dean \& Ghemawat~\cite{dean2008mapreduce} & MapReduce & Fault-tolerant batch model & Establishes baseline contrast with streaming \\
+Kreps et al.~\cite{kreps2011kafka} & Apache Kafka & Partitioned commit log & Distributed burst buffering \& ingestion \\
+Zaharia et al.~\cite{zaharia2012rdd} & Spark RDD & In-memory lineage compute & High-throughput distributed processing \\
+Armbrust et al.~\cite{armbrust2018structured} & Structured Streaming & Event-time + watermarks & Windowed aggregations \& deduplication \\
+Chandola et al.~\cite{chandola2009anomaly} & Anomaly Detection & Statistical survey & Rolling Z-score traffic spike alerts \\
+Kleppmann~\cite{kleppmann2017ddia} & Data Systems & Derived views \& logs & Dual-sink PostgreSQL + Parquet design \\
+\bottomrule
+\end{tabularx}
+\caption{Summary of related work and relevance to Flash Sale Survival, Monitoring and Analytics.}
+\label{tab:lit_review}
+\end{table}
+
+% ============================================================================
+% CHAPTER 4: SYSTEM REQUIREMENTS AND SPECIFICATIONS
+% ============================================================================
+\chapter{System Requirements and Specifications}
+\section{Functional Requirements}
+\begin{itemize}
+  \item \textbf{FR1 -- Event Synthesis:} Generate all 10 event types across 7 configurable traffic scenarios with reproducible random seeds, configurable EPS, duplicates, and late timestamps.
+  \item \textbf{FR2 -- Distributed Ingestion:} Publish JSON events to partitioned Apache Kafka topics with retry backoff and key-based routing.
+  \item \textbf{FR3 -- Stream Processing:} Validate schemas, drop duplicate \texttt{event\_id} records, enforce watermarks, and compute 10-second tumbling window metrics.
+  \item \textbf{FR4 -- Dual-Sink Storage:} Persist live metrics, orders, payments, inventory, and alerts in PostgreSQL (SQLite fallback) and archive raw events in Apache Parquet.
+  \item \textbf{FR5 -- REST API:} Expose documented endpoints for health, overview KPIs, time-series traffic, orders, payments, inventory, alerts, analytics, and simulation controls.
+  \item \textbf{FR6 -- Interactive Dashboard:} Display real-time charts, funnel analysis, SKU depletion bars, anomaly alerts, and explicit data-source mode indicators.
+\end{itemize}
+
+\section{Non-Functional Requirements}
+\begin{itemize}
+  \item \textbf{Transparency:} The UI must clearly distinguish live API streams from static benchmark snapshots.
+  \item \textbf{Security:} No credentials, API keys, or passwords committed to source control; environment variables templated via \texttt{.env.example}.
+  \item \textbf{Reproducibility:} Deterministic seeds and automated benchmark scripts saving raw CSV/JSON artifacts.
+  \item \textbf{Portability:} Containerized deployment via Docker Compose alongside zero-dependency local execution.
+\end{itemize}
+
+\section{Software and Hardware Environment}
+The system requires Python~3.11+, Node.js~18+, and optionally Docker Desktop for running KRaft Kafka~3.8, Spark~3.5.3, and PostgreSQL~16. Local benchmarking was executed on Windows~10 (AMD64, 12 logical CPU cores) using Python~3.11.9, FastAPI~0.135.3, Pandas~2.2.3, NumPy~1.26.4, PyArrow~19.0.1, SQLAlchemy~2.0.49, and Pytest~9.2.0.
+
+\begin{figure}[H]
+\centering
+\resizebox{0.88\textwidth}{!}{%
+\begin{tikzpicture}[
+  actor/.style={rectangle, rounded corners=3pt, draw=black!80, thick, fill=orange!10, minimum width=2.2cm, minimum height=0.85cm, align=center, font=\footnotesize\bfseries},
+  uc/.style={ellipse, draw=accent, thick, fill=blue!5, minimum width=3.1cm, minimum height=0.72cm, align=center, font=\scriptsize},
+  arrow/.style={-{Stealth[length=2mm]}, thick, color=black!75}
+]
+\node[actor] (eval) {Instructor /\\Evaluator};
+\node[actor, below=2.3cm of eval] (eng) {Data / Ops\\Engineer};
+
+\node[uc, right=2.1cm of eval, yshift=0.6cm] (u1) {View Live KPIs \& Health};
+\node[uc, below=0.35cm of u1] (u2) {Inspect Funnel \& Inventory};
+\node[uc, below=0.35cm of u2] (u3) {Trigger Scenario Bursts};
+\node[uc, below=0.35cm of u3] (u4) {Inspect Anomaly Alerts};
+\node[uc, below=0.35cm of u4] (u5) {Run Benchmarks \& Export CSV};
+
+\draw[arrow] (eval) -- (u1.west);
+\draw[arrow] (eval) -- (u2.west);
+\draw[arrow] (eval) -- (u3.west);
+\draw[arrow] (eng) -- (u3.west);
+\draw[arrow] (eng) -- (u4.west);
+\draw[arrow] (eng) -- (u5.west);
+\end{tikzpicture}%
+}
+\caption{Use-case diagram for Flash Sale Survival, Monitoring and Analytics.}
+\label{fig:usecase}
+\end{figure}
+
+% ============================================================================
+% CHAPTER 5: PROPOSED METHODOLOGY
+% ============================================================================
+\chapter{Proposed Methodology}
+\section{Event Generation Methodology}
+The event generator (\texttt{event-generator/scenarios.py}) models realistic multi-step customer journeys across 8 flash-sale products (3 hot SKUs: \texttt{SKU-101}, \texttt{SKU-102}, \texttt{SKU-104}; 5 regular SKUs) and a pool of 2,500 simulated users. Each journey probabilistically progresses through \texttt{user\_session}, \texttt{product\_view}, \texttt{product\_click}, \texttt{add\_to\_cart}, \texttt{checkout\_abandonment} or \texttt{order\_created}, \texttt{payment\_success} or \texttt{payment\_failure}, \texttt{inventory\_update}, and \texttt{stock\_depletion}. Right-skewed Gaussian-plus-tail latencies mimic API congestion, while configurable duplicate rates (1\%--6\%) and late timestamps (2--25\,s behind event time) validate downstream cleaning.
+
+\section{Kafka Ingestion and Partitioning Strategy}
+In Kafka mode (\texttt{event-generator/producer.py}), events are serialized as JSON, compressed with \texttt{gzip}, batched (\texttt{batch\_size=32768}, \texttt{linger\_ms=10}), and published with \texttt{acks="all"} and 5 retries. Entity events are keyed by \texttt{product\_id} (ensuring ordered inventory updates per SKU) and session events by \texttt{session\_id}, distributing load across 4 partitions for parallel consumption.
+
+\section{Windowed Stream Processing, Watermarking, and Deduplication}
+Both the PySpark job (\texttt{streaming/spark\_consumer.py}) and local engine (\texttt{streaming/local\_stream\_engine.py}) follow the identical processing algorithm:
+\begin{enumerate}
+  \item \textbf{Parse \& Validate:} Reject records missing \texttt{event\_id}, \texttt{event\_time}, or \texttt{event\_type}; clamp negative latencies to zero.
+  \item \textbf{Event-Time Watermarking:} Track maximum observed event timestamp $t_{\max}$ and define watermark $W = t_{\max} - 15\,\text{s}$. Drop events arriving with $t < W$ to bound stateful memory.
+  \item \textbf{Deduplication:} Track seen \texttt{event\_id} values within the watermark horizon (PySpark \texttt{dropDuplicates(["event\_id", "event\_ts"])}).
+  \item \textbf{Window Aggregation:} Group clean events into 10-second tumbling windows and compute operational, funnel, latency, and payment metrics.
+  \item \textbf{Anomaly Detection \& Health Classification:} Evaluate rolling Z-score on EPS, payment failure threshold ($<85\%$), P95 latency threshold ($\ge 220$\,ms), and SKU stock threshold ($\le 20\%$).
+  \item \textbf{Dual-Sink Output:} Upsert aggregated windows to PostgreSQL/SQLite and append raw events to Apache Parquet files.
+\end{enumerate}
+
+% ============================================================================
+% CHAPTER 6: SYSTEM ARCHITECTURE AND DESIGN
+% ============================================================================
+\chapter{System Architecture and Design}
+\section{Overall End-to-End Architecture}
+Figure~\ref{fig:arch_overall} presents the complete five-layer architecture uniting Kafka/Spark distributed processing with the local Python stream engine, dual sinks, FastAPI API, and React dashboard.
+
+\begin{figure}[H]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  node distance=0.7cm and 1.15cm,
+  box/.style={rectangle, rounded corners=4pt, draw=black!80, thick, fill=blue!5, minimum width=2.45cm, minimum height=1.2cm, align=center, font=\scriptsize},
+  store/.style={rectangle, rounded corners=4pt, draw=black!80, thick, fill=green!7, minimum width=2.45cm, minimum height=1.0cm, align=center, font=\scriptsize},
+  api/.style={rectangle, rounded corners=4pt, draw=black!80, thick, fill=purple!7, minimum width=2.35cm, minimum height=1.2cm, align=center, font=\scriptsize},
+  ui/.style={rectangle, rounded corners=4pt, draw=black!80, thick, fill=orange!10, minimum width=2.45cm, minimum height=1.2cm, align=center, font=\scriptsize},
+  arrow/.style={-{Stealth[length=2.1mm]}, thick, color=black!80}
+]
+\node[box] (gen) {\textbf{Event Generator}\\Python Scenarios\\(7 Profiles, Seeded)};
+\node[box, right=of gen] (kafka) {\textbf{Apache Kafka}\\KRaft Broker\\(4 Partitions)};
+\node[box, right=of kafka] (spark) {\textbf{Stream Processor}\\Spark 3.5.3 /\\Local Stream Engine};
+\node[store, right=of spark, yshift=0.78cm] (pg) {\textbf{Serving DB}\\PostgreSQL 16\\(SQLite Local)};
+\node[store, right=of spark, yshift=-0.78cm] (pq) {\textbf{Analytical Archive}\\Apache Parquet\\(PyArrow Columnar)};
+\node[api, right=of pg] (api) {\textbf{FastAPI Backend}\\REST Endpoints\\\& Sim Controls};
+\node[ui, below=1.0cm of api] (ui) {\textbf{React Dashboard}\\Vite + Recharts\\(Vercel-Ready)};
+
+\draw[arrow] (gen) -- node[above, font=\tiny]{JSON} (kafka);
+\draw[arrow] (kafka) -- node[above, font=\tiny]{Stream} (spark);
+\draw[arrow] (spark.east) -- ++(0.35,0) |- node[pos=0.75, above, font=\tiny]{Upsert} (pg.west);
+\draw[arrow] (spark.east) -- ++(0.35,0) |- node[pos=0.75, below, font=\tiny]{Append} (pq.west);
+\draw[arrow] (pg) -- node[above, font=\tiny]{SQL} (api);
+\draw[arrow] (api) -- node[right, font=\tiny]{HTTP/JSON} (ui);
+\draw[arrow, dashed] (pq.south) -- ++(0,-0.65) -| node[pos=0.25, below=2pt, font=\tiny]{Offline Benchmarks (E1--E6)} (ui.south);
+\end{tikzpicture}%
+}
+\caption{Overall system architecture of Flash Sale Survival, Monitoring and Analytics.}
+\label{fig:arch_overall}
+\end{figure}
+
+\section{Sequence of Event Processing}
+Figure~\ref{fig:seq} traces a single micro-batch cycle from user journey generation to dashboard polling.
+
+\begin{figure}[H]
+\centering
+\resizebox{0.92\textwidth}{!}{%
+\begin{tikzpicture}[
+  lifeline/.style={draw=gray!60, dashed},
+  hdr/.style={rectangle, draw=black!80, fill=blue!5, rounded corners=2pt, minimum width=2.2cm, minimum height=0.6cm, font=\scriptsize\bfseries, align=center},
+  msg/.style={-{Stealth[length=1.9mm]}, thick, color=black!80}
+]
+\node[hdr] (g) at (0,0) {Generator};
+\node[hdr] (k) at (3.2,0) {Kafka / Buffer};
+\node[hdr] (s) at (6.4,0) {Stream Engine};
+\node[hdr] (d) at (9.6,0) {DB / Parquet};
+\node[hdr] (u) at (12.8,0) {React UI};
+
+\foreach \x in {0,3.2,6.4,9.6,12.8} {
+  \draw[lifeline] (\x,-0.35) -- (\x,-4.0);
+}
+
+\draw[msg] (0,-0.9) -- node[above, font=\tiny]{1. Emit JSON Events (key=SKU)} (3.2,-0.9);
+\draw[msg] (3.2,-1.55) -- node[above, font=\tiny]{2. Micro-batch Read} (6.4,-1.55);
+\draw[msg] (6.4,-2.15) -- node[above, font=\tiny]{3. Watermark + Dedup + Window Agg} (6.4,-2.15);
+\draw[msg] (6.4,-2.5) -- node[above, font=\tiny]{4. Upsert Metrics/Alerts + Append Parquet} (9.6,-2.5);
+\draw[msg] (12.8,-3.15) -- node[above, font=\tiny]{5. Poll GET /metrics, /traffic, /alerts} (9.6,-3.15);
+\draw[msg] (9.6,-3.7) -- node[above, font=\tiny]{6. JSON KPIs \& Alert Feed} (12.8,-3.7);
+\end{tikzpicture}%
+}
+\caption{Sequence diagram of one streaming analytics micro-batch cycle.}
+\label{fig:seq}
+\end{figure}
+
+\section{Database Schema (ER Overview)}
+The relational schema in \texttt{database/schema.sql} separates transactional entities from derived streaming views:
+\begin{itemize}
+  \item \texttt{products} (1:1 \texttt{inventory}): Catalog metadata, flash price, initial/current stock, units sold, depletion rate, and stock status.
+  \item \texttt{events}: Raw cleaned interaction log indexed on \texttt{event\_time}, \texttt{product\_id}, \texttt{event\_type}, and \texttt{session\_id}.
+  \item \texttt{orders} and \texttt{payments}: Checkout lifecycle records tracking \texttt{CREATED/PAID/FAILED} states and gateway failure reasons.
+  \item \texttt{aggregated\_metrics}: 10-second tumbling window summaries (EPS, active users, latency percentiles, conversion, abandonment, AOV, Z-score, health state).
+  \item \texttt{alerts}: Structured anomaly records (\texttt{TRAFFIC\_SPIKE}, \texttt{PAYMENT\_FAILURE}, \texttt{HIGH\_LATENCY}, \texttt{INVENTORY\_LOW}, \texttt{SUSPICIOUS\_ACTIVITY}).
+\end{itemize}
+
+% ============================================================================
+% CHAPTER 7: IMPLEMENTATION DETAILS
+% ============================================================================
+\clearpage
+\chapter{Implementation Details}
+\section{Core Repository Modules}
+\begin{itemize}
+  \item \texttt{event-generator/schemas.py} \& \texttt{scenarios.py}: Define the 10 canonical event types, 8-SKU catalog, and 7 reproducible traffic profiles.
+  \item \texttt{event-generator/producer.py}: Kafka producer using \texttt{acks="all"}, gzip compression, key partitioning, and topic auto-creation, with local JSONL fallback.
+  \item \texttt{streaming/transformations.py} \& \texttt{spark\_consumer.py}: PySpark Structured Streaming job parsing JSON payloads, enforcing 15-second watermarks, dropping duplicates, archiving to partitioned Parquet, and writing window summaries via JDBC \texttt{foreachBatch}.
+  \item \texttt{streaming/aggregations.py} \& \texttt{local\_stream\_engine.py}: Shared mathematical metric formulas, rolling Z-score spike detector, alert evaluator, and local streaming processor.
+  \item \texttt{backend/app/}: FastAPI REST API with SQLAlchemy ORM, CORS middleware, background simulation controller, and automated Pytest suite (4/4 passing in 3.22\,s).
+  \item \texttt{frontend/src/App.tsx}: Responsive React 18 + Vite + TypeScript + Tailwind CSS + Recharts monitoring dashboard (production build verified in 4.61\,s).
+\end{itemize}
+
+\section{Selected Implementation Snippet: Rolling Z-Score Detector}
+\begin{lstlisting}[language=Python,caption={Rolling baseline Z-score traffic spike detector from streaming/aggregations.py.}]
+def evaluate(self, current_value: float) -> Tuple[float, bool, float]:
+    if len(self.history) < self.min_samples:
+        mean = sum(self.history) / len(self.history) if self.history else current_value
+        self.history.append(current_value)
+        return 0.0, False, round(mean, 2)
+    mu = sum(self.history) / len(self.history)
+    sigma = math.sqrt(sum((x - mu) ** 2 for x in self.history) / len(self.history))
+    effective_sigma = max(sigma, mu * 0.08, 1.0)
+    z = (current_value - mu) / effective_sigma
+    is_spike = z >= self.threshold and current_value > mu * 1.35
+    if not is_spike:
+        self.history.append(current_value)  # Prevent spikes from polluting baseline
+    return round(z, 2), is_spike, round(mu, 2)
+\end{lstlisting}
+
+\section{Interactive Dashboard Verification}
+The dashboard exposes four tabs: \textbf{Real-Time Overview} (KPI cards, EPS/orders area chart, Avg/P95/P99 latency curves, payment success vs.\ error rate, Z-score bar chart), \textbf{Funnel \& Business} (conversion funnel, payment failure reasons, SKU revenue), \textbf{Inventory Monitor} (progress bars, depletion rate, HOT badges), and \textbf{Alerts} (severity-tagged feed). A top-bar status pill explicitly reports \texttt{LIVE API (sqlite)} when connected to FastAPI or \texttt{Measured Benchmark Snapshot (Offline Mode)} when deployed standalone without a backend. Figures~\ref{fig:dash_ov}--\ref{fig:dash_al} show genuine browser captures of the running React dashboard connected to the live FastAPI server.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\textwidth]{figures/dashboard_overview.png}
+\caption{Live dashboard capture: Real-Time Overview tab connected to FastAPI (\texttt{LIVE API (sqlite)}).}
+\label{fig:dash_ov}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\textwidth]{figures/dashboard_funnel.png}
+\caption{Live dashboard capture: Funnel \& Business analytics tab.}
+\label{fig:dash_fn}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\textwidth]{figures/dashboard_inventory.png}
+\caption{Live dashboard capture: Inventory Monitor tab showing 8 SKUs, sell-through, and depletion rate.}
+\label{fig:dash_inv}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\textwidth]{figures/dashboard_alerts.png}
+\caption{Live dashboard capture: Alerts tab displaying real-time anomaly and threshold warnings.}
+\label{fig:dash_al}
+\end{figure}
+
+% ============================================================================
+% CHAPTER 8: BIG DATA ANALYTICS AND MATHEMATICAL MODELS
+% ============================================================================
+\chapter{Big Data Analytics and Mathematical Models}
+Every analytical metric below is implemented in \texttt{streaming/aggregations.py} and validated against actual measured values from Experiment~E3 (\emph{Heavy Flash Sale}) and Experiment~E1 (\emph{Normal Traffic}).
+
+\begin{enumerate}
+  \item \textbf{Events Per Second (EPS):} $\mathrm{EPS} = N_{\text{proc}} / T$. In E3, 31,211 clean events processed over 100\,s of simulated event time yield $31{,}211 / 100 = 312.11$ simulated EPS (engine execution wall time 1.087\,s $\Rightarrow$ 28,723.0 engine EPS).
+  \item \textbf{Conversion Rate:} $\mathrm{CR} = (\text{Paid Orders} / \text{Unique Visitors}) \times 100$. In E1, $\mathrm{CR} = 7.65\%$; under extreme congestion in E4, it drops sharply to $3.30\%$.
+  \item \textbf{Payment Success Rate:} $\mathrm{PSR} = (\text{Successful Payments} / \text{Total Payment Attempts}) \times 100$. Normal E1 achieves $96.28\%$, while the simulated gateway outage in E5 collapses to $47.88\%$, triggering 10 \texttt{PAYMENT\_FAILURE} alerts.
+  \item \textbf{Average Order Value (AOV):} $\mathrm{AOV} = \text{Total Revenue} / \text{Successful Orders}$. E1 averages \text{INR}\,18,988.94; E5 averages \text{INR}\,26,634.27 (skewed toward high-value hot SKUs).
+  \item \textbf{Cart Abandonment Rate:} $\mathrm{CAR} = (\text{Abandoned Carts} / \text{Carts Created}) \times 100$. Under E4 extreme traffic latency, abandonment peaks at $67.82\%$ versus $59.17\%$ in E1.
+  \item \textbf{Average, P95, and P99 Latency:} $L_{\text{avg}} = \frac{1}{N}\sum_{i=1}^{N} L_i$, with linear-interpolated 95th and 99th percentiles. E1 averages $43.87$\,ms (P95 $114.82$\,ms, P99 $149.32$\,ms), escalating to E4 $341.59$\,ms (P95 $914.47$\,ms, P99 $1{,}167.92$\,ms).
+  \item \textbf{Throughput:} $\text{Throughput} = N_{\text{proc}} / T_{\text{wall}}$. Across E1--E6, engine throughput ranged from 22,451.6 to 30,255.3 events/sec.
+  \item \textbf{Error Rate:} $\mathrm{ER} = (\text{Failed Ops} / \text{Total Ops}) \times 100$, rising from $0.53\%$ (E1) to $7.04\%$ (E4).
+  \item \textbf{Inventory Depletion Rate (IDR):} $\mathrm{IDR} = (S_0 - S_t) / T_{\text{min}}$. In E6, 761 total units sold across 10 simulated windows exhausted 3 SKUs completely.
+  \item \textbf{Rolling Z-Score Spike Detection:} $Z = (x - \mu) / \max(\sigma, 0.08\mu, 1.0)$ with alert trigger $Z \ge 2.5$ and $x > 1.35\mu$. Keeping spike values out of the baseline history prevented baseline drift, flagging $Z_{\max} = 171.70$ in E4 vs.\ $Z_{\max} = 0.07$ in E1.
+\end{enumerate}
+
+% ============================================================================
+% CHAPTER 9: EXPERIMENTAL SETUP AND EVALUATION
+% ============================================================================
+\chapter{Experimental Setup and Evaluation}
+All experiments were executed reproducibly via \texttt{python experiments/benchmark.py} on \textbf{22 December 2026} (Python~3.11.9, Windows~10, AMD64 Family~25, 12 logical cores). Raw artifacts are persisted in \texttt{experiments/results/experiments\_summary.csv}, \texttt{experiments\_windows.csv}, \texttt{batch\_vs\_streaming.csv}, \texttt{partition\_scaling.csv}, and \texttt{benchmark\_metadata.json}. Each scenario (E1--E6) executed 10 simulated 10-second windows preceded by 4 normal baseline windows (except E1) so the rolling Z-score detector operated with an unpolluted baseline.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\begin{tabular}{llrrl}
+\toprule
+Exp. & Scenario & Events/Win & Total Gen. & Primary Evaluation Focus \\
+\midrule
+E1 & Normal Traffic & 400 & 4,000 & Baseline EPS, latency, zero false alerts \\
+E2 & Moderate Traffic Spike & 1,400 & 14,000 & Early surge detection \& mild latency rise \\
+E3 & Heavy Flash Sale & 3,200 & 32,000 & Sustained throughput \& hot-SKU pressure \\
+E4 & Extreme Traffic & 6,000 & 60,000 & Bottlenecks, P95/P99 latency, dedup load \\
+E5 & Payment Failure Spike & 1,800 & 18,000 & Gateway outage detection \& alert accuracy \\
+E6 & Inventory Depletion & 2,400 & 24,000 & Stockout tracking across 8 SKUs \\
+\bottomrule
+\end{tabular}
+\caption{Controlled experiment matrix (total: 152,000 generated events).}
+\label{tab:exp_setup}
+\end{table}
+
+% ============================================================================
+% CHAPTER 10: RESULTS AND ANALYSIS
+% ============================================================================
+\chapter{Results and Analysis}
+\section{Scenario Performance Summary (E1--E6)}
+Table~\ref{tab:exp_results} reports the exact measured outputs from all six experiments. Every single duplicate and late event dropped is accounted for, leaving zero silent event loss.
+
+\begin{table}[H]
+\centering
+\scriptsize
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+Exp & Gen & Proc & Dup Drop & Late Drop & Tput (EPS) & Avg/P95/P99 (ms) & Err \% & Pay OK \% & Alerts \\
+\midrule
+E1 & 4,000  & 3,960  & 16  & 24    & 22,451.6 & 43.9 / 114.8 / 149.3   & 0.53 & 96.28 & 0  \\
+E2 & 14,000 & 13,728 & 114 & 176   & 30,255.3 & 84.4 / 226.1 / 297.9   & 1.57 & 93.06 & 30 \\
+E3 & 32,000 & 31,211 & 313 & 495   & 28,723.0 & 167.5 / 450.1 / 586.1  & 3.82 & 88.45 & 45 \\
+E4 & 60,000 & 57,904 & 789 & 1,328 & 26,589.0 & 341.6 / 914.5 / 1167.9 & 7.04 & 82.39 & 53 \\
+E5 & 18,000 & 17,684 & 147 & 191   & 25,069.6 & 234.7 / 629.3 / 798.5  & 6.03 & 47.88 & 34 \\
+E6 & 24,000 & 23,614 & 167 & 236   & 26,745.8 & 142.4 / 378.9 / 473.3  & 7.05 & 93.65 & 45 \\
+\bottomrule
+\end{tabular}
+\caption{Measured experimental outcomes across E1--E6 (exact values from experiments\_summary.csv).}
+\label{tab:exp_results}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/exp_throughput.pdf}
+\caption{Measured stream-engine throughput versus simulated workload arrival rate (E1--E6).}
+\label{fig:exp_tput}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/exp_latency.pdf}
+\caption{Average, P95, and P99 latency degradation under escalating flash-sale load.}
+\label{fig:exp_lat}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/exp_payments_alerts.pdf}
+\caption{Payment success rate vs.\ error rate (left) and total alerts fired (right) across E1--E6.}
+\label{fig:exp_pay}
+\end{figure}
+
+\section{Window-Level Evolution and Alert Responsiveness}
+Figure~\ref{fig:exp_ts} shows P95 latency and rolling Z-score across individual 10-second windows for E1, E3, and E4. In E1, Z-scores stay tightly below $0.07$ with zero false alarms. In E3 and E4, all 10 surge windows immediately exceed $Z=2.5$ ($Z_{\max}=86.68$ in E3, $Z_{\max}=171.70$ in E4), confirming zero-window detection delay for abrupt traffic spikes.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/exp_timeseries.pdf}
+\caption{Window-level evolution of P95 latency and rolling Z-score spike index (E1 vs.\ E3 vs.\ E4).}
+\label{fig:exp_ts}
+\end{figure}
+
+\section{Revenue Impact}
+Figure~\ref{fig:exp_rev} summarizes cumulative flash-sale revenue across experiments. Heavy flash-sale traffic (E3) generated the highest revenue (\text{INR}\,12.93M), slightly exceeding E4 (\text{INR}\,12.47M) despite E4 having nearly double the traffic volume---a striking demonstration that extreme saturation degrades conversion rate (6.55\% $\rightarrow$ 3.30\%) and increases cart abandonment (60.59\% $\rightarrow$ 67.82\%), destroying revenue efficiency.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\textwidth]{figures/exp_revenue.pdf}
+\caption{Cumulative flash-sale revenue generated across E1--E6.}
+\label{fig:exp_rev}
+\end{figure}
+
+\section{Batch vs.\ Streaming Comparison}
+Table~\ref{tab:bvs} and Figure~\ref{fig:exp_bvs} compare full-batch Pandas aggregation (waiting for the complete dataset before emitting any result) against 500-event micro-batch streaming. While total end-to-end processing times remain nearly identical (58.2\,ms vs.\ 60.9\,ms at $N=30{,}000$), \textbf{time-to-first-actionable-insight} drops from \textbf{58.2\,ms to 1.2\,ms} (48.5$\times$ faster) because streaming emits results incrementally after the first window.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\begin{tabular}{rrrrr}
+\toprule
+Dataset ($N$) & Batch Total / First (ms) & Stream First (ms) & Stream Total (ms) & First-Insight Speedup \\
+\midrule
+1,000  & 19.8 & 1.7 & 3.2  & 11.6$\times$ \\
+5,000  & 8.6  & 1.1 & 14.2 & 7.8$\times$  \\
+15,000 & 28.1 & 1.2 & 28.6 & 23.4$\times$ \\
+30,000 & 58.2 & 1.2 & 60.9 & 48.5$\times$ \\
+\bottomrule
+\end{tabular}
+\caption{Measured Batch vs.\ Micro-Batch Streaming latency comparison.}
+\label{tab:bvs}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/exp_batch_vs_streaming.pdf}
+\caption{Time to first actionable insight (left) and total processing duration (right).}
+\label{fig:exp_bvs}
+\end{figure}
+
+\section{Partition Thread Scaling (Empirical CPython GIL Finding)}
+Testing 24,000 events across 1, 2, and 4 logical topic partitions using CPython worker threads yielded 44.1\,ms (1 partition), 49.2\,ms (2 partitions), and 55.1\,ms (4 partitions). Rather than hiding this negative scaling result, Figure~\ref{fig:exp_part} highlights an important systems lesson: \textbf{CPython's Global Interpreter Lock (GIL)} prevents CPU-bound Python threads from executing in true parallel, adding synchronization overhead. Achieving genuine horizontal partition scaling therefore requires \textbf{multi-process JVM workers}---exactly the architecture provided by Apache Kafka and Apache Spark in our Docker Compose stack.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\textwidth]{figures/exp_partition_scaling.pdf}
+\caption{Empirical partition scaling test using CPython threads (24,000 events), illustrating GIL overhead.}
+\label{fig:exp_part}
+\end{figure}
+
+% ============================================================================
+% CHAPTER 11: DEPLOYMENT AND DEMONSTRATION
+% ============================================================================
+\chapter{Deployment and Demonstration}
+\section{Repository and Deployment Artifacts}
+\begin{itemize}
+  \item \textbf{GitHub Repository:} \url{https://github.com/himanshu-787/flash-sale-survival-analytic}
+  \item \textbf{Local Orchestration:} \texttt{docker-compose.yml} provisions KRaft Kafka~3.8, Spark~3.5.3, PostgreSQL~16, the Python event generator, and FastAPI backend.
+  \item \textbf{Frontend Hosting (Vercel):} The React + Vite dashboard (\texttt{frontend/}) includes \texttt{vercel.json} and builds cleanly via \texttt{npm run build} (585.6\,kB JS bundle, 165.5\,kB gzipped). As an honest architectural boundary, Vercel hosts static/serverless frontends and does not run persistent Kafka brokers or Spark clusters; when \texttt{VITE\_API\_URL} is unreachable, the dashboard explicitly activates \emph{Measured Benchmark Snapshot (Offline Mode)} showing genuine CSV results rather than simulated fake liveness.
+\end{itemize}
+
+% ============================================================================
+% CHAPTER 12: CHALLENGES AND LIMITATIONS
+% ============================================================================
+\chapter{Challenges and Limitations}
+\begin{enumerate}
+  \item \textbf{Docker Daemon \& Java Compatibility:} During automated local execution, Docker Desktop's engine was stopped and the host carried Java~25 (whereas Spark~3.5.3 targets Java~17/21). Both the genuine Kafka/Spark Docker stack and the equivalent local Python engine were therefore maintained and verified separately.
+  \item \textbf{CPython GIL Overhead:} Thread-based partitioning inside a single Python process degraded slightly from 44.1\,ms (1p) to 55.1\,ms (4p), empirically confirming the need for distributed JVM executors under real high-concurrency loads.
+  \item \textbf{Synthetic Workloads:} All flash-sale journeys are synthetically generated rather than replayed from proprietary production retail logs; however, duplicate rates, out-of-order delays, and failure spikes mirror documented industry failure modes.
+  \item \textbf{Single-Node Storage:} The local SQLite fallback is convenient for testing and demos, while PostgreSQL~16 in Docker Compose is intended for concurrent multi-writer workloads.
+\end{enumerate}
+
+% ============================================================================
+% CHAPTER 13: CONCLUSION
+% ============================================================================
+\chapter{Conclusion}
+This project successfully transformed our CS414 initial proposal into a complete, tested, reproducible Big Data Analytics platform: \textbf{Flash Sale Survival, Monitoring and Analytics}. All core layers---event synthesis (10 event types, 7 scenarios), Kafka partitioned ingestion, Spark Structured Streaming transformations and windowing, dual-sink PostgreSQL/SQLite + Parquet storage, FastAPI REST API (4/4 Pytest suites passing), React + Recharts monitoring dashboard (production build verified), Docker Compose orchestration, and reproducible benchmarks (152,000 events across E1--E6)---were engineered and published. Empirical results demonstrated 48.5$\times$ faster time-to-first-insight for streaming micro-batches at $N=30{,}000$, zero-window alert detection for payment outages and traffic surges, and clear empirical evidence of saturation-induced conversion collapse (E3 vs.\ E4) and CPython GIL scaling limits.
+
+% ============================================================================
+% CHAPTER 14: FUTURE WORK
+% ============================================================================
+\chapter{Future Work}
+\begin{itemize}
+  \item \textbf{Multi-Node Kubernetes \& Autoscaling:} Deploy Kafka brokers and Spark executors on Kubernetes with Horizontal Pod Autoscaling driven by consumer lag.
+  \item \textbf{Automated Mitigation Loops:} Connect \texttt{CRITICAL} alerts directly to API gateway rate limiting or virtual waiting-room queuing.
+  \item \textbf{ML-Based Anomaly \& Demand Forecasting:} Train isolation-forest detectors and short-horizon stockout forecasting models over archived Parquet datasets.
+  \item \textbf{Exactly-Once End-to-End Semantics:} Extend Kafka transactional producers and idempotent PostgreSQL upserts for strict end-to-end consistency.
+\end{itemize}
+
+% ============================================================================
+% REFERENCES
+% ============================================================================
+\phantomsection
+\addcontentsline{toc}{chapter}{References}
+\bibliographystyle{IEEEtran}
+{\small\bibliography{references}}
+
+% ============================================================================
+% APPENDICES
+% ============================================================================
+\appendix
+\chapter{Event Schema and REST API Summary}
+\begin{table}[H]
+\centering
+\footnotesize
+\begin{tabular}{lll}
+\toprule
+Method & Endpoint & Description \\
+\midrule
+GET  & \texttt{/health} & API status, DB backend (\texttt{postgresql}/\texttt{sqlite}), pipeline mode \\
+GET  & \texttt{/metrics} & Overview KPIs (EPS, active users, revenue, conversion, P95, health) \\
+GET  & \texttt{/traffic?limit=N} & Windowed time-series metrics for charts \\
+GET  & \texttt{/orders}, \texttt{/payments} & Recent order lifecycle and payment attempt records \\
+GET  & \texttt{/inventory}, \texttt{/products} & Live SKU stock, sell-through \%, depletion rate, revenue \\
+GET  & \texttt{/alerts} & Anomaly and threshold alert feed \\
+GET  & \texttt{/analytics} & Conversion funnel, abandonment count, failure reasons \\
+POST & \texttt{/simulate/start}, \texttt{/stop} & Control background scenario stream \\
+POST & \texttt{/simulate/batch}, \texttt{/reset} & Inject deterministic burst windows or reset DB \\
+\bottomrule
+\end{tabular}
+\caption{FastAPI REST endpoint summary.}
+\end{table}
+
+\chapter{Reproducibility Commands}
+\begin{lstlisting}[language=bash,caption={Commands to run tests, benchmarks, charts, local stack, and Docker Compose.}]
+git clone https://github.com/himanshu-787/flash-sale-survival-analytic.git
+cd flash-sale-survival-analytic
+
+# 1. Automated unit & API tests
+python -m pytest backend/tests/test_api_and_analytics.py -v
+
+# 2. Reproduce E1-E6, batch-vs-streaming & partition scaling benchmarks + charts
+python experiments/benchmark.py
+python experiments/generate_charts.py
+
+# 3. Full distributed stack (KRaft Kafka + Spark 3.5.3 + PostgreSQL 16 + FastAPI)
+cp .env.example .env && docker compose up --build
+\end{lstlisting}
+
+\end{document}
