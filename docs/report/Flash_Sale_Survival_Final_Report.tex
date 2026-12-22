@@ -3,7 +3,7 @@
 % ============================================================================
 % PACKAGES
 % ============================================================================
-\usepackage[margin=0.78in,top=0.82in,bottom=0.8in,headheight=14pt]{geometry}
+\usepackage[margin=0.62in,top=0.65in,bottom=0.6in,headheight=13pt]{geometry}
 \usepackage{graphicx}
 \usepackage{amsmath,amssymb,mathtools}
 \usepackage{booktabs}
@@ -35,30 +35,40 @@
   {CHAPTER \thechapter:}
   {0.5em}
   {}
-\titlespacing*{\chapter}{0pt}{14pt}{5pt}
+\titlespacing*{\chapter}{0pt}{9pt}{3pt}
 
 \titleformat{\section}
   {\normalfont\normalsize\bfseries\color{black}}
   {\thesection}
   {0.5em}
   {}
-\titlespacing*{\section}{0pt}{9pt}{3pt}
+\titlespacing*{\section}{0pt}{6pt}{2pt}
 
 \titleformat{\subsection}
   {\normalfont\small\bfseries\itshape}
   {\thesubsection}
   {0.45em}
   {}
-\titlespacing*{\subsection}{0pt}{6pt}{2pt}
+\titlespacing*{\subsection}{0pt}{4pt}{1.5pt}
 
-\setlength{\parskip}{3.5pt}
-\setlist[itemize]{leftmargin=1.4em,itemsep=1.5pt,topsep=2pt}
-\setlist[enumerate]{leftmargin=1.4em,itemsep=1.5pt,topsep=2pt}
+\setlength{\parskip}{2pt}
+\setlist[itemize]{leftmargin=1.35em,itemsep=0.8pt,topsep=1.2pt,parsep=0pt}
+\setlist[enumerate]{leftmargin=1.35em,itemsep=0.8pt,topsep=1.2pt,parsep=0pt}
 
 \renewcommand{\bibname}{References}
 \setcounter{tocdepth}{1}
-\setlength{\cftbeforechapskip}{3pt}
-\setlength{\cftbeforesecskip}{1pt}
+\setlength{\cftbeforechapskip}{1.2pt}
+\setlength{\cftbeforesecskip}{0.2pt}
+\setlength{\cftbeforefigskip}{0.8pt}
+\setlength{\cftbeforetabskip}{0.8pt}
+\renewcommand{\cftchapfont}{\footnotesize\bfseries}
+\renewcommand{\cftchappagefont}{\footnotesize\bfseries}
+\renewcommand{\cftsecfont}{\footnotesize}
+\renewcommand{\cftsecpagefont}{\footnotesize}
+\renewcommand{\cftfigfont}{\footnotesize}
+\renewcommand{\cftfigpagefont}{\footnotesize}
+\renewcommand{\cfttabfont}{\footnotesize}
+\renewcommand{\cfttabpagefont}{\footnotesize}
 
 \lstset{
   basicstyle=\ttfamily\scriptsize,
@@ -119,7 +129,7 @@
 
 \vspace{0.65cm}
 {\large Big Data Analytics (CS414)}\\[0.2cm]
-{\normalsize\textsc{\textbf{Initial Project Proposal} \& Final Technical Project Report}}
+{\normalsize\textsc{\textbf{Final Technical Project Report}}}
 
 \vspace{0.65cm}
 {\LARGE\bfseries Flash Sale Survival, Monitoring and Analytics}
@@ -160,39 +170,36 @@
 \end{titlepage}
 
 % ----------------------------------------------------------------------------
-% PAGE 2: TABLE OF CONTENTS, LIST OF FIGURES, LIST OF TABLES
+% PAGE 2: TABLE OF CONTENTS (SINGLE PAGE)
 % ----------------------------------------------------------------------------
 \clearpage
 \pagestyle{plain}
-\tableofcontents
-\clearpage
-\listoffigures
-\vspace{0.4cm}
-\listoftables
+{\small\tableofcontents}
 
-\vspace{0.5cm}
+% ----------------------------------------------------------------------------
+% PAGE 3: LIST OF FIGURES, LIST OF TABLES & ABBREVIATIONS (SINGLE PAGE)
+% ----------------------------------------------------------------------------
+\clearpage
+{\footnotesize
+\listoffigures
+\vspace{0.25cm}
+\listoftables
+}
+\vspace{0.25cm}
 \section*{List of Abbreviations}
 \addcontentsline{toc}{chapter}{List of Abbreviations}
-\begin{tabular}{ll}
-\textbf{API}  & Application Programming Interface \\
-\textbf{AOV}  & Average Order Value \\
-\textbf{CORS} & Cross-Origin Resource Sharing \\
-\textbf{CSV}  & Comma-Separated Values \\
-\textbf{DDL}  & Data Definition Language \\
-\textbf{EPS}  & Events Per Second \\
-\textbf{ETL}  & Extract, Transform, Load \\
-\textbf{GIL}  & Global Interpreter Lock (CPython) \\
-\textbf{HTTP} & Hypertext Transfer Protocol \\
-\textbf{IDR}  & Inventory Depletion Rate \\
-\textbf{JDBC} & Java Database Connectivity \\
-\textbf{JSON} & JavaScript Object Notation \\
-\textbf{KRaft}& Kafka Raft Metadata Mode \\
-\textbf{ORM}  & Object-Relational Mapping \\
-\textbf{P95/P99} & 95th / 99th Percentile Latency \\
-\textbf{REST} & Representational State Transfer \\
-\textbf{SKU}  & Stock Keeping Unit \\
-\textbf{SQL}  & Structured Query Language \\
-\end{tabular}
+\noindent{\footnotesize
+\begin{tabular}{llll}
+\textbf{API}  & Application Programming Interface & \textbf{HTTP} & Hypertext Transfer Protocol \\
+\textbf{AOV}  & Average Order Value & \textbf{IDR}  & Inventory Depletion Rate \\
+\textbf{CORS} & Cross-Origin Resource Sharing & \textbf{JDBC} & Java Database Connectivity \\
+\textbf{CSV}  & Comma-Separated Values & \textbf{JSON} & JavaScript Object Notation \\
+\textbf{DDL}  & Data Definition Language & \textbf{KRaft}& Kafka Raft Metadata Mode \\
+\textbf{EPS}  & Events Per Second & \textbf{ORM}  & Object-Relational Mapping \\
+\textbf{ETL}  & Extract, Transform, Load & \textbf{P95/P99} & 95th / 99th Percentile Latency \\
+\textbf{GIL}  & Global Interpreter Lock (CPython) & \textbf{REST} & Representational State Transfer \\
+\textbf{SKU}  & Stock Keeping Unit & \textbf{SQL}  & Structured Query Language \\
+\end{tabular}}
 
 % ----------------------------------------------------------------------------
 % MAIN REPORT BODY (ARABIC PAGE NUMBERING)
@@ -237,7 +244,7 @@ Flash-sale telemetry embodies the classical V's of Big Data:
 This project translates the theoretical concepts of Big Data Analytics (CS414) into a working, testable, and reproducible engineering platform. Our core objectives are to: (1) generate realistic multi-scenario flash-sale event streams; (2) implement partitioned Apache Kafka ingestion; (3) process continuous streams via Apache Spark Structured Streaming (and an exact local streaming engine for zero-dependency benchmarking); (4) store live metrics in PostgreSQL/SQLite and archive events in Apache Parquet; (5) expose a documented FastAPI REST backend; (6) build an interactive React dashboard clearly distinguishing live API data from static benchmark snapshots; (7) evaluate six controlled experiments (E1--E6), batch-vs-streaming latency, and partition concurrency; and (8) package the complete system with Docker Compose and publish it on GitHub.
 
 \section{Scope and Report Organization}
-The implemented repository supports both a \emph{full containerized distributed mode} (KRaft Kafka, Spark 3.5.3, PostgreSQL 16, FastAPI) and a \emph{local zero-dependency execution mode} (Python 3.11 + Pandas + PyArrow Parquet + SQLite) that uses identical event schemas and window semantics. All quantitative benchmarks reported in Chapter~10 were measured directly in the local execution environment and are explicitly labeled as such. The remainder of this report proceeds from problem formulation (Chapter~2) and literature review (Chapter~3), through requirements (Chapter~4), methodology (Chapter~5), architecture (Chapter~6), implementation (Chapter~7), mathematical models (Chapter~8), experimental setup (Chapter~9), results and analysis (Chapter~10), deployment (Chapter~11), challenges (Chapter~12), conclusion (Chapter~13), and future work (Chapter~14).
+The implemented repository supports both a \emph{full containerized distributed mode} (KRaft Kafka~\cite{kreps2011kafka,apache_kafka_docs}, Spark~3.5.3~\cite{armbrust2018structured,apache_spark_docs}, PostgreSQL~16~\cite{postgresql_docs}, FastAPI~\cite{fastapi_docs}) and a \emph{local zero-dependency execution mode} (Python~3.11 + Pandas + PyArrow Parquet~\cite{apache_parquet_docs} + SQLite) sharing identical event schemas and window semantics. Quantitative benchmarks in Chapter~9 were measured directly in the local environment. The report covers problem formulation (Ch.~2), requirements (Ch.~3), methodology (Ch.~4), architecture (Ch.~5), implementation (Ch.~6), mathematical models (Ch.~7), experimental setup (Ch.~8), results and analysis (Ch.~9), deployment (Ch.~10), challenges (Ch.~11), conclusion (Ch.~12), and future work (Ch.~13).
 
 % ============================================================================
 % CHAPTER 2: PROBLEM STATEMENT
@@ -256,44 +263,7 @@ Traditional enterprise telemetry relies on periodic batch ETL jobs that extract 
 \emph{Given a continuous, bursty stream of heterogeneous e-commerce events $E = \{e_1, e_2, \ldots\}$ arriving at time-varying rates with bounded out-of-order delays and occasional duplicates, design and implement a modular streaming analytics system that ingests events without blocking storefront operations, deduplicates and aggregates events over event-time windows using watermarking, persists both serving metrics and columnar archives, detects anomalous traffic spikes and payment/inventory failures in near real time, and presents interpretable insights via an interactive dashboard.}
 
 % ============================================================================
-% CHAPTER 3: LITERATURE REVIEW AND RELATED WORK
-% ============================================================================
-\chapter{Literature Review and Related Work}
-\section{Distributed Batch and Stream Processing Foundations}
-Dean and Ghemawat~\cite{dean2008mapreduce} introduced MapReduce, establishing the foundation for fault-tolerant distributed batch processing across commodity clusters. While effective for offline indexing and large-scale ETL, MapReduce writes intermediate results to disk between stages, making it unsuitable for sub-second or second-level observability. Zaharia et al.~\cite{zaharia2012rdd} addressed this limitation with Resilient Distributed Datasets (RDDs) in Apache Spark, keeping working sets in memory with lineage-based fault recovery.
-
-Kleppmann~\cite{kleppmann2017ddia} synthesized the architectural principles of reliable, scalable, and maintainable data-intensive applications, emphasizing the distinction between event time and processing time, immutable append-only logs, and decoupled derived views---principles directly reflected in our dual-sink PostgreSQL and Parquet design.
-
-\section{Apache Kafka and Event-Driven Ingestion}
-Kreps, Narkhede, and Rao~\cite{kreps2011kafka} introduced Apache Kafka at LinkedIn as a distributed, partitioned publish-subscribe commit log designed for high-throughput log processing. By organizing topics into ordered, immutable partitions keyed by entity identifiers (e.g., \texttt{product\_id} or \texttt{session\_id}), Kafka decouples producers from downstream consumers and buffers traffic bursts cleanly~\cite{apache_kafka_docs}. Our project leverages Kafka partitioning to isolate storefront API latency from analytics processing.
-
-\section{Apache Spark Structured Streaming}
-Armbrust et al.~\cite{armbrust2018structured} presented Structured Streaming, unifying batch and streaming computation under a declarative DataFrame/SQL API backed by continuous incremental execution. Structured Streaming supports event-time windowing, watermarking to bound state for late-arriving records, stateful deduplication, and fault-tolerant checkpointing~\cite{apache_spark_docs}. Our \texttt{streaming/spark\_consumer.py} directly implements these constructs.
-
-\section{Storage Formats, APIs, and Anomaly Detection}
-Apache Parquet~\cite{apache_parquet_docs} provides columnar, compressed storage optimized for analytical scans, while PostgreSQL~\cite{postgresql_docs} delivers ACID-compliant relational serving queries for dashboard APIs built with FastAPI~\cite{fastapi_docs} and visualized in React~\cite{react_docs}. For traffic spike detection, Chandola, Banerjee, and Kumar~\cite{chandola2009anomaly} survey statistical anomaly detection techniques, noting that parametric baseline models such as rolling Z-scores offer low computational overhead and clear interpretability---critical properties for real-time operational alerting.
-
-\begin{table}[H]
-\centering
-\footnotesize
-\begin{tabularx}{\textwidth}{>{\bfseries}l l X X}
-\toprule
-Reference & Core Technology & Key Contribution & Relevance to CS414 Project \\
-\midrule
-Dean \& Ghemawat~\cite{dean2008mapreduce} & MapReduce & Fault-tolerant batch model & Establishes baseline contrast with streaming \\
-Kreps et al.~\cite{kreps2011kafka} & Apache Kafka & Partitioned commit log & Distributed burst buffering \& ingestion \\
-Zaharia et al.~\cite{zaharia2012rdd} & Spark RDD & In-memory lineage compute & High-throughput distributed processing \\
-Armbrust et al.~\cite{armbrust2018structured} & Structured Streaming & Event-time + watermarks & Windowed aggregations \& deduplication \\
-Chandola et al.~\cite{chandola2009anomaly} & Anomaly Detection & Statistical survey & Rolling Z-score traffic spike alerts \\
-Kleppmann~\cite{kleppmann2017ddia} & Data Systems & Derived views \& logs & Dual-sink PostgreSQL + Parquet design \\
-\bottomrule
-\end{tabularx}
-\caption{Summary of related work and relevance to Flash Sale Survival, Monitoring and Analytics.}
-\label{tab:lit_review}
-\end{table}
-
-% ============================================================================
-% CHAPTER 4: SYSTEM REQUIREMENTS AND SPECIFICATIONS
+% CHAPTER 3: SYSTEM REQUIREMENTS AND SPECIFICATIONS
 % ============================================================================
 \chapter{System Requirements and Specifications}
 \section{Functional Requirements}
@@ -452,7 +422,6 @@ The relational schema in \texttt{database/schema.sql} separates transactional en
 % ============================================================================
 % CHAPTER 7: IMPLEMENTATION DETAILS
 % ============================================================================
-\clearpage
 \chapter{Implementation Details}
 \section{Core Repository Modules}
 \begin{itemize}
@@ -486,28 +455,28 @@ The dashboard exposes four tabs: \textbf{Real-Time Overview} (KPI cards, EPS/ord
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.96\textwidth]{figures/dashboard_overview.png}
+\includegraphics[width=0.76\textwidth]{figures/dashboard_overview.png}
 \caption{Live dashboard capture: Real-Time Overview tab connected to FastAPI (\texttt{LIVE API (sqlite)}).}
 \label{fig:dash_ov}
 \end{figure}
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.96\textwidth]{figures/dashboard_funnel.png}
+\includegraphics[width=0.76\textwidth]{figures/dashboard_funnel.png}
 \caption{Live dashboard capture: Funnel \& Business analytics tab.}
 \label{fig:dash_fn}
 \end{figure}
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.96\textwidth]{figures/dashboard_inventory.png}
+\includegraphics[width=0.76\textwidth]{figures/dashboard_inventory.png}
 \caption{Live dashboard capture: Inventory Monitor tab showing 8 SKUs, sell-through, and depletion rate.}
 \label{fig:dash_inv}
 \end{figure}
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.96\textwidth]{figures/dashboard_alerts.png}
+\includegraphics[width=0.76\textwidth]{figures/dashboard_alerts.png}
 \caption{Live dashboard capture: Alerts tab displaying real-time anomaly and threshold warnings.}
 \label{fig:dash_al}
 \end{figure}
@@ -584,21 +553,21 @@ E6 & 24,000 & 23,614 & 167 & 236   & 26,745.8 & 142.4 / 378.9 / 473.3  & 7.05 & 
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.92\textwidth]{figures/exp_throughput.pdf}
+\includegraphics[width=0.76\textwidth]{figures/exp_throughput.pdf}
 \caption{Measured stream-engine throughput versus simulated workload arrival rate (E1--E6).}
 \label{fig:exp_tput}
 \end{figure}
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.92\textwidth]{figures/exp_latency.pdf}
+\includegraphics[width=0.76\textwidth]{figures/exp_latency.pdf}
 \caption{Average, P95, and P99 latency degradation under escalating flash-sale load.}
 \label{fig:exp_lat}
 \end{figure}
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.95\textwidth]{figures/exp_payments_alerts.pdf}
+\includegraphics[width=0.80\textwidth]{figures/exp_payments_alerts.pdf}
 \caption{Payment success rate vs.\ error rate (left) and total alerts fired (right) across E1--E6.}
 \label{fig:exp_pay}
 \end{figure}
@@ -608,7 +577,7 @@ Figure~\ref{fig:exp_ts} shows P95 latency and rolling Z-score across individual 
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.95\textwidth]{figures/exp_timeseries.pdf}
+\includegraphics[width=0.80\textwidth]{figures/exp_timeseries.pdf}
 \caption{Window-level evolution of P95 latency and rolling Z-score spike index (E1 vs.\ E3 vs.\ E4).}
 \label{fig:exp_ts}
 \end{figure}
@@ -618,7 +587,7 @@ Figure~\ref{fig:exp_rev} summarizes cumulative flash-sale revenue across experim
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.88\textwidth]{figures/exp_revenue.pdf}
+\includegraphics[width=0.72\textwidth]{figures/exp_revenue.pdf}
 \caption{Cumulative flash-sale revenue generated across E1--E6.}
 \label{fig:exp_rev}
 \end{figure}
